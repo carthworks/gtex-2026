@@ -8,6 +8,9 @@ const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_BASE_PATH: basePath,
   },
+  outputFileTracingIncludes: {
+    "/**": ["./data/exhibitors.json"],
+  },
 };
 
 export default nextConfig;

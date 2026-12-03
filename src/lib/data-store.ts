@@ -15,7 +15,8 @@ import type {
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const EXHIBITORS_PATH = path.join(DATA_DIR, "exhibitors.json");
-const OUTREACH_PATH = path.join(DATA_DIR, "outreach.json");
+const OUTREACH_DIR = process.env.VERCEL ? "/tmp" : DATA_DIR;
+const OUTREACH_PATH = path.join(OUTREACH_DIR, "outreach.json");
 
 interface ExhibitorsFile {
   generatedAt: string;
@@ -84,7 +85,7 @@ export function readOutreachStore(): OutreachStoreFile {
 }
 
 export function writeOutreachStore(store: OutreachStoreFile): void {
-  fs.mkdirSync(DATA_DIR, { recursive: true });
+  fs.mkdirSync(OUTREACH_DIR, { recursive: true });
   fs.writeFileSync(OUTREACH_PATH, JSON.stringify(store, null, 2), "utf8");
 }
 
